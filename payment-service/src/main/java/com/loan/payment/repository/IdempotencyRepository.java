@@ -1,0 +1,9 @@
+package com.loan.payment.repository;
+
+import com.loan.payment.model.Idempotency;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface IdempotencyRepository extends JpaRepository<Idempotency, String> {
+}
