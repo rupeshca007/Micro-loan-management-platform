@@ -82,6 +82,15 @@ public class LoanService {
                 .collect(Collectors.toList());
     }
 
+    public List<LoanResponse> getAllLoans() {
+        return loanApplicationRepository.findAll().stream()
+                .map(loan -> {
+                    List<EmiSchedule> emiSchedules = emiScheduleRepository.findByLoanIdOrderByInstallmentNumberAsc(loan.getId());
+                    return mapToResponse(loan, emiSchedules);
+                })
+                .collect(Collectors.toList());
+    }
+
     @Transactional
     public LoanResponse approveLoan(Long id) {
         LoanApplication loan = loanApplicationRepository.findById(id)

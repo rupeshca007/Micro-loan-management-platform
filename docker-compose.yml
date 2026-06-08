@@ -135,6 +135,18 @@ services:
     networks:
       - loan-network
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend-app
+    ports:
+      - "3000:80"
+    depends_on:
+      - gateway-service
+    networks:
+      - loan-network
+
 volumes:
   mysql-data:
 

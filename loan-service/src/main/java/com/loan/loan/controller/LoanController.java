@@ -29,6 +29,13 @@ public class LoanController {
         return new ResponseEntity<>(loanService.applyLoan(request), HttpStatus.CREATED);
     }
 
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    @Operation(summary = "Get all loans - Admin Only")
+    public ResponseEntity<List<LoanResponse>> getAllLoans() {
+        return ResponseEntity.ok(loanService.getAllLoans());
+    }
+
     @GetMapping("/{id}")
     @Operation(summary = "View loan details including schedule")
     public ResponseEntity<LoanResponse> getLoanDetails(@PathVariable Long id) {
